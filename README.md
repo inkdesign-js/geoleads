@@ -29,6 +29,7 @@
 - [Inteligência artificial local](#inteligência-artificial-local)
 - [Arquitetura](#arquitetura)
 - [Instalar](#instalar)
+- [Fazer fork e compilar](#fazer-fork-e-compilar)
 - [Compilar a partir do código](#compilar-a-partir-do-código)
 - [Privacidade e uso responsável](#privacidade-e-uso-responsável)
 - [Contribuir](#contribuir)
@@ -255,8 +256,44 @@ Decisões de projeto:
 > O instalador das versões alfa ainda **não é assinado**: o Windows SmartScreen pode avisar.
 > Clique em "Mais informações" → "Executar assim mesmo", ou compile você mesmo.
 
+### Baixar os modelos de IA
+
+A IA é opcional: sem ela, o app usa regras fixas e funciona normalmente. Para ligar:
+
+1. Abra **Configurações → IA local**.
+2. Clique em **Baixar** nos dois modelos (d1-2B e LFM3-1.7B, ~1,1 GB cada). O download mostra
+   o progresso, **continua de onde parou** se a internet cair e confere o SHA-256 no final.
+3. Pronto. O app encontra um `llama-server` no PC ou baixa o llama.cpp sozinho (~38 MB) na
+   primeira avaliação.
+
+**Sem internet no PC de trabalho?** Baixe os arquivos em outro computador e copie para a pasta
+de modelos do app:
+
+| Arquivo | Link direto |
+|---|---|
+| `d1-2B-Q4_K_M.gguf` | [huggingface.co/LiquidAI/d1-2B-GGUF](https://huggingface.co/LiquidAI/d1-2B-GGUF/resolve/main/d1-2B-Q4_K_M.gguf) |
+| `LFM3-1.7B-Q4_K_M.gguf` | [huggingface.co/LiquidAI/LFM3-1.7B-GGUF](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf) |
+
+Pasta: `%APPDATA%\br.com.inkdesign.geoleadspro\modelos\` (cole no Explorador do Windows).
+
+| O que | Onde fica | Tamanho | Quando baixa |
+|---|---|---|---|
+| App | instalador da Release | ~9 MB | você baixa |
+| Navegador da coleta | usa Chrome/Edge do PC; senão `navegador\` | ~150 MB | só se não houver Chrome/Edge |
+| llama.cpp | `llama\` | ~38 MB | primeira avaliação com IA |
+| Modelos de IA | `modelos\` | ~2,2 GB | quando você clica em Baixar |
+| Mapa | online (OpenFreeMap) | — | ao abrir os mapas |
+
 Já usava o GeoLeads Pro 1.x? Em **Projetos → Importar do app anterior** seus projetos e
 anotações vêm para a versão nova.
+
+## Fazer fork e compilar
+
+1. Clique em **Fork** no topo desta página (ou `gh repo fork inkdesign-js/geoleads --clone`).
+2. No seu fork, o CI roda sozinho a cada push (aba **Actions**; ative os workflows na primeira vez).
+3. Para gerar o seu próprio instalador, crie uma tag no seu fork:
+   `git tag v2.0.0-meu.1 && git push origin v2.0.0-meu.1`. O workflow **Release** compila e
+   publica o `.exe` na página de Releases do seu fork.
 
 ## Compilar a partir do código
 

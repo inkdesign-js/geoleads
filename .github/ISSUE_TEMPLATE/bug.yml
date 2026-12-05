@@ -1,0 +1,24 @@
+name: Problema
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: input
+    id: versao
+    attributes: { label: Versão do app, placeholder: "2.0.0-alpha.1" }
+    validations: { required: true }
+  - type: input
+    id: windows
+    attributes: { label: Windows, placeholder: "Windows 11 23H2" }
+  - type: textarea
+    id: passos
+    attributes: { label: O que você fez, description: Passo a passo para repetir o problema. }
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes: { label: O que esperava e o que aconteceu }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs ou prints
+      description: Não cole dados pessoais de leads, telefones ou e-mails reais.
