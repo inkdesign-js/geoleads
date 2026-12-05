@@ -1,0 +1,7 @@
+# Saídas de build e dependências ficam dentro de rust/ (ver rust/.gitignore).
+.DS_Store
+Thumbs.db
+*.pfx
+*.p12
+*.key
+.env

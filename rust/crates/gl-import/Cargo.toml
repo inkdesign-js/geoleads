@@ -1,0 +1,22 @@
+[package]
+name = "gl-import"
+description = "Importa os projetos do GeoLeads Pro anterior (WPF): project.json, organization-data.json e anotações dos leads, para o banco novo."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gl-core.workspace = true
+gl-db = { path = "../gl-db" }
+jiff.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

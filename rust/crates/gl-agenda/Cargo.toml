@@ -1,0 +1,18 @@
+[package]
+name = "gl-agenda"
+description = "Agenda de ligações e reuniões: planejamento da semana, resultado da ligação, próximo passo e exportação .ics."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gl-core.workspace = true
+gl-db = { path = "../gl-db" }
+jiff.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
+

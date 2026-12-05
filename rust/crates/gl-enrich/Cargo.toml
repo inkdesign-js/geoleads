@@ -1,0 +1,29 @@
+[package]
+name = "gl-enrich"
+description = "Enriquecimento dos leads: contatos a partir do site (e-mail, telefone, WhatsApp, redes, CNPJ) e verificação de e-mail."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gl-core.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+percent-encoding.workspace = true
+scraper = "0.29"
+ego-tree = "0.11"
+idna = "1"
+reqwest = { version = "0.13", features = ["gzip", "brotli", "deflate"] }
+hickory-resolver = "0.26"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["full"] }

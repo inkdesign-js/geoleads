@@ -1,0 +1,7 @@
+/target/
+# Saídas dos exemplos (cargo run --example ...), geradas em rust\
+/modelos/
+/coleta.db
+/teste-import.db
+/geoleads.db
+/amostra.xlsx

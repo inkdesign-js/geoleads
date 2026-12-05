@@ -1,0 +1,23 @@
+[package]
+name = "gl-collect"
+description = "Coleta do Google Maps em cima do motor próprio: busca, grade, rolagem e captura do JSON."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gl-core.workspace = true
+gl-browser = { path = "../gl-browser" }
+gl-db = { path = "../gl-db" }
+percent-encoding.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

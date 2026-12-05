@@ -1,0 +1,173 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-02T23:10:00Z"
+  },
+  "title": "GeoLeads Pro — Redesign",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "Marca, logos e ícones"
+    },
+    "Coleta.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1240,
+      "title": "Coleta ao vivo",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Projetos.dc.html": {
+      "x": 0,
+      "y": 1420,
+      "w": 1440,
+      "h": 940,
+      "title": "Projetos",
+      "expand": "fill"
+    },
+    "Dashboard.dc.html": {
+      "x": 1520,
+      "y": 1420,
+      "w": 1440,
+      "h": 1080,
+      "title": "Dashboard do projeto",
+      "expand": "fill"
+    },
+    "ModaisA.dc.html": {
+      "x": 0,
+      "y": 2620,
+      "w": 1440,
+      "h": 900,
+      "title": "Modais: Exportar e Verificar e-mails"
+    },
+    "ModaisB.dc.html": {
+      "x": 1520,
+      "y": 2620,
+      "w": 1440,
+      "h": 900,
+      "title": "Modais: Local, Categorias, Atualização, Diálogo"
+    },
+    "Configuracoes.dc.html": {
+      "x": 0,
+      "y": 3640,
+      "w": 1440,
+      "h": 900,
+      "title": "Configurações e paleta de comandos"
+    },
+    "Progresso.dc.html": {
+      "x": 1520,
+      "y": 3640,
+      "w": 1440,
+      "h": 900,
+      "title": "Barras de progresso animadas",
+      "is_interactive": true
+    },
+    "Mapa.dc.html": {
+      "x": 0,
+      "y": 4900,
+      "w": 1440,
+      "h": 960,
+      "title": "Novo · Mapa de leads",
+      "expand": "fill"
+    },
+    "Funil.dc.html": {
+      "x": 1520,
+      "y": 4900,
+      "w": 1440,
+      "h": 960,
+      "title": "Novo · Funil de abordagem",
+      "expand": "fill"
+    },
+    "Lead.dc.html": {
+      "x": 0,
+      "y": 6020,
+      "w": 1440,
+      "h": 980,
+      "title": "Novo · Ficha do lead",
+      "expand": "fill"
+    },
+    "Automacoes.dc.html": {
+      "x": 1520,
+      "y": 6020,
+      "w": 1440,
+      "h": 1040,
+      "title": "Novo · Automações e integrações",
+      "expand": "fill"
+    },
+    "BaseDados.dc.html": {
+      "x": 0,
+      "y": 7400,
+      "w": 1440,
+      "h": 1000,
+      "title": "Novo · Base de dados SQLite",
+      "expand": "fill"
+    },
+    "Agenda.dc.html": {
+      "x": 1520,
+      "y": 7400,
+      "w": 1440,
+      "h": 1000,
+      "title": "Novo · Agenda de reuniões e ligações",
+      "expand": "fill"
+    },
+    "Planilha.dc.html": {
+      "x": 0,
+      "y": 8520,
+      "w": 1440,
+      "h": 1000,
+      "title": "Novo · Exportação de planilha formatada"
+    },
+    "Resultados.dc.html": {
+      "x": 1520,
+      "y": 8520,
+      "w": 1440,
+      "h": 1000,
+      "title": "Novo · Resultados e metas",
+      "expand": "fill"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Coleta.dc.html",
+    "Projetos.dc.html",
+    "Dashboard.dc.html",
+    "ModaisA.dc.html",
+    "ModaisB.dc.html",
+    "Configuracoes.dc.html",
+    "Progresso.dc.html",
+    "Mapa.dc.html",
+    "Funil.dc.html",
+    "Lead.dc.html",
+    "Automacoes.dc.html",
+    "BaseDados.dc.html",
+    "Agenda.dc.html",
+    "Planilha.dc.html",
+    "Resultados.dc.html"
+  ],
+  "notes": {
+    "novas": {
+      "x": 0,
+      "y": 4640,
+      "text": "Novas funcionalidades",
+      "kind": "title1",
+      "maxW": 2960
+    },
+    "dados": {
+      "x": 0,
+      "y": 7140,
+      "text": "Dados, agenda e resultados",
+      "kind": "title1",
+      "maxW": 2960
+    }
+  },
+  "designSystems": []
+}

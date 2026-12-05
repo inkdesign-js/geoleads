@@ -1,0 +1,48 @@
+name: Release
+
+# Publica uma versão: ao enviar uma tag "v*" (ex.: v2.0.0-alpha.1), compila o instalador do
+# Windows e cria a Release no GitHub com ele. O arquivo também sai com um nome fixo
+# (GeoLeadsPro-Setup-x64.exe) para o link "versão mais recente" do README nunca quebrar.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  instalador:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: rust/app/package-lock.json
+      - working-directory: rust/app
+        run: npm ci
+      - working-directory: rust/crates/gl-app
+        shell: bash
+        run: ../../app/node_modules/.bin/tauri build
+      - name: Nome fixo e SHA-256
+        shell: bash
+        run: |
+          mkdir -p saida
+          origem=$(ls rust/target/release/bundle/nsis/*.exe | head -1)
+          cp "$origem" saida/
+          cp "$origem" saida/GeoLeadsPro-Setup-x64.exe
+          (cd saida && sha256sum *.exe > SHA256SUMS.txt)
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: GeoLeads Pro ${{ github.ref_name }}
+          generate_release_notes: true
+          make_latest: "true"
+          files: |
+            saida/*.exe
+            saida/SHA256SUMS.txt

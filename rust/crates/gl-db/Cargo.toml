@@ -1,0 +1,20 @@
+[package]
+name = "gl-db"
+description = "Banco local do GeoLeads Pro (SQLite): projetos, negócios, leads, agenda e decisões da IA."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gl-core.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

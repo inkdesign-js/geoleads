@@ -1,0 +1,20 @@
+[package]
+name = "gl-automation"
+description = "Automações: modelos de mensagem com [variáveis], horários recorrentes e regras que movem o funil, marcam ligações e preparam mensagens."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gl-core.workspace = true
+gl-db = { path = "../gl-db" }
+gl-agenda = { path = "../gl-agenda" }
+jiff.workspace = true
+percent-encoding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

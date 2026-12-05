@@ -1,0 +1,22 @@
+[package]
+name = "gl-export"
+description = "Planilha Excel de leads com cara de relatório: valores tipados, links, tabelas e aba de resumo."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gl-core.workspace = true
+rust_xlsxwriter.workspace = true
+regex.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+thiserror.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+zip = { version = "7", default-features = false, features = ["deflate"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "gl-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+fancy-regex.workspace = true
+url.workspace = true
+percent-encoding.workspace = true
+sha1.workspace = true
+
+[lints]
+workspace = true
