@@ -7,6 +7,9 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  # Também ao publicar uma Release pela página do GitHub (a tag nasce junto).
+  release:
+    types: [published]
 
 permissions:
   contents: write
