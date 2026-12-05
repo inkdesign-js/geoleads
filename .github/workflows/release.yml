@@ -14,6 +14,11 @@ on:
 permissions:
   contents: write
 
+# Uma Release criada pela página dispara "release" e o "push" da tag: roda uma de cada vez.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   instalador:
     runs-on: windows-latest
