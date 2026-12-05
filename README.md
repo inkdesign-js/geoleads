@@ -27,6 +27,7 @@
 - [Como funciona](#como-funciona)
 - [Telas](#telas)
 - [Inteligência artificial local](#inteligência-artificial-local)
+- [Mapas: o que usamos](#mapas-o-que-usamos)
 - [Arquitetura](#arquitetura)
 - [Instalar](#instalar)
 - [Fazer fork e compilar](#fazer-fork-e-compilar)
@@ -192,6 +193,31 @@ flowchart TB
   comercial. Leia antes de distribuir.
 
 Mais detalhes: [`rust/docs/ia-liquid-ai.md`](rust/docs/ia-liquid-ai.md).
+
+## Mapas: o que usamos
+
+O GeoLeads Pro **não usa a API paga do Google Maps** nem nenhuma API de mapas que peça chave ou
+cobrança por uso.
+
+| Parte | Tecnologia | Como funciona |
+|---|---|---|
+| **De onde vêm as empresas** | Páginas públicas do **Google Maps** | O motor próprio `gl-browser` abre o Maps num Chrome/Edge comum (sem interface), como uma pessoa faria, rola a lista e lê os dados que a própria página carrega. Não é a API do Google. |
+| **Mapa desenhado no app** | **[MapLibre GL JS](https://maplibre.org)** (BSD-3) | Mostra os pinos, o calor e os bairros no Mapa de leads, no Onde buscar, no Painel e na Ficha. |
+| **Dados do mapa de fundo** | **[OpenStreetMap](https://www.openstreetmap.org/copyright)** (ODbL) | Ruas, bairros, rios e áreas verdes, mantidos pela comunidade. |
+| **Ladrilhos do mundo** | **[OpenFreeMap](https://openfreemap.org)** | Serviço gratuito, sem chave, com uso comercial liberado mediante atribuição. Estilo "positron" do **OpenMapTiles**, tingido com as cores do app. |
+| **Brasil offline** | Arquivo **[PMTiles](https://github.com/protomaps/PMTiles)** gerado com o **[Planetiler](https://github.com/onthegomap/planetiler)** | No pacote completo, o mapa do Brasil vem num arquivo local e funciona sem internet; o resto do mundo continua online. |
+
+```mermaid
+flowchart LR
+    subgraph Coleta["Coleta de dados"]
+        GM["Google Maps<br/>(página pública)"] --> BR["gl-browser<br/>Chrome/Edge via CDP"] --> DB["SQLite local"]
+    end
+    subgraph Exibicao["Mapa no app"]
+        DB --> ML["MapLibre GL JS"]
+        OSM["OpenStreetMap"] --> OFM["OpenFreeMap<br/>(online)"] --> ML
+        OSM --> PM["Brasil .pmtiles<br/>(offline)"] --> ML
+    end
+```
 
 ## Arquitetura
 
@@ -361,6 +387,20 @@ gitGraph
 ## Créditos
 
 Desenvolvido por **Tiago F. Santiago** · [InkDesign](https://inkdesign.com.br) — [inkdesign.com.br](https://inkdesign.com.br)
+
+### Tecnologias e projetos que usamos
+
+Somos transparentes sobre tudo o que está dentro do app. Lista completa, com licenças, em
+**[CREDITOS.md](CREDITOS.md)**.
+
+| Área | Tecnologias |
+|---|---|
+| App | [Rust](https://www.rust-lang.org), [Tauri 2](https://tauri.app), [SolidJS](https://www.solidjs.com), [Vite](https://vite.dev), [TypeScript](https://www.typescriptlang.org), WebView2, [NSIS](https://nsis.sourceforge.io) |
+| Mapas | [MapLibre GL JS](https://maplibre.org), [OpenStreetMap](https://www.openstreetmap.org/copyright), [OpenFreeMap](https://openfreemap.org), [OpenMapTiles](https://openmaptiles.org), [PMTiles](https://github.com/protomaps/PMTiles), [Planetiler](https://github.com/onthegomap/planetiler) |
+| IA local | [Liquid AI](https://www.liquid.ai) d1-2B e LFM3-1.7B, [llama.cpp](https://github.com/ggml-org/llama.cpp), [Hugging Face](https://huggingface.co) |
+| Coleta | [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/), Chrome/Edge, [Chromium](https://www.chromium.org) |
+| Dados e bibliotecas | [SQLite](https://sqlite.org) + rusqlite, tokio, reqwest, serde, rust_xlsxwriter, scraper, hickory-resolver, jiff, [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains) |
+| Fontes | Geist, Geist Mono, Instrument Serif, Noto Sans (SIL OFL) |
 
 ## Licença
 
