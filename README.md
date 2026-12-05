@@ -279,7 +279,7 @@ Pasta: `%APPDATA%\br.com.inkdesign.geoleadspro\modelos\` (cole no Explorador do 
 | O que | Onde fica | Tamanho | Quando baixa |
 |---|---|---|---|
 | App | instalador da Release | ~9 MB | você baixa |
-| Navegador da coleta | usa Chrome/Edge do PC; senão `navegador\` | ~150 MB | só se não houver Chrome/Edge |
+| Navegador da coleta | usa Chrome/Edge do PC; senão `navegador\` | ~380 MB | só se não houver Chrome/Edge |
 | llama.cpp | `llama\` | ~38 MB | primeira avaliação com IA |
 | Modelos de IA | `modelos\` | ~2,2 GB | quando você clica em Baixar |
 | Mapa | online (OpenFreeMap) | — | ao abrir os mapas |
